@@ -37,6 +37,22 @@ def shift_z(coords, shift):
     return coords
 
 
+def rotate_x(coords, angle, center):
+    angle = np.radians(angle)
+    x, y, z = coords
+    x -= center[0]
+    y -= center[1]
+    z -= center[2]
+
+    y_new = (y * np.cos(angle) - z * np.sin(angle)) + center[1]
+    z_new = (y * np.sin(angle) + z * np.cos(angle)) + center[2]
+    x_new = x + center[0]
+
+    coords = [x_new, y_new, z_new]
+
+    return coords
+
+
 points = np.array(
     [
         [1, 1, 1],
@@ -56,7 +72,9 @@ points *= 100
 for i in points:
 
     shift_z(i, 300)
-    shift_x(i, 100)
+
+    rotate_x(i, 45, [0, 0, 300])
+
     x, y = int(translate_coordinates(i[0], i[1], i[2])[0]), int(
         translate_coordinates(i[0], i[1], i[2])[1]
     )
